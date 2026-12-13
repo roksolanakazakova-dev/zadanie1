@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="zadanie1.MainPage"
+             Title="Nadaj Przesyłkę">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Frame BorderColor="Gray" Padding="12" CornerRadius="6">
+                <VerticalStackLayout RadioButtonGroup.GroupName="RodzajPrzesylki" Spacing="6">
+                    <Label Text="Rodzaj przesyłki" FontAttributes="Bold" />
+                    <RadioButton x:Name="PocztowkaRadio" Content="Pocztówka" IsChecked="True" />
+                    <RadioButton x:Name="ListRadio" Content="List" />
+                    <RadioButton x:Name="PaczkaRadio" Content="Paczka" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Sprawdź cenę" Clicked="OnSprawdzCeneClicked" />
+
+            <HorizontalStackLayout Spacing="16" VerticalOptions="Center">
+                <Image x:Name="PrzesylkaImage"
+                       Source="pocztowka.png"
+                       WidthRequest="140"
+                       HeightRequest="100"
+                       Aspect="AspectFit" />
+
+                <Label x:Name="CenaLabel"
+                       Text="Cena: 1 zł"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Frame BorderColor="Gray" Padding="12" CornerRadius="6">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Dane adresowe" FontAttributes="Bold" />
+
+                    <Label Text="Ulica z numerem" />
+                    <Entry x:Name="UlicaEntry" Placeholder="np. Kwiatowa 10" />
+
+                    <Label Text="Kod pocztowy" />
+                    <Entry x:Name="KodEntry"
+                           Placeholder="5 cyfr, np. 00123"
+                           Keyboard="Numeric"
+                           MaxLength="10" />
+
+                    <Label Text="Miasto" />
+                    <Entry x:Name="MiastoEntry" Placeholder="np. Warszawa" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Zatwierdź" Clicked="OnZatwierdzClicked" />
+
+            <Label x:Name="KomunikatLabel"
+                   Text=""
+                   FontSize="15"
+                   TextColor="DarkBlue" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
